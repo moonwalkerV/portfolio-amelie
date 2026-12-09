@@ -191,34 +191,6 @@
     else run();
   })();
 
-  // ---------- Machine à écrire du hero ----------
-  var typer = $('#typer');
-  var phrases = [
-    'Identité visuelle dès 950\u00a0€',
-    'Site web dès 590\u00a0€',
-    'Devis gratuit, prix annoncés d’avance'
-  ];
-  if (typer) {
-    if (reduceMotion) {
-      typer.textContent = phrases[0];
-    } else {
-      var pi = 0, ci = 0, deleting = false;
-      setTimeout(function tick() {
-        var p = phrases[pi];
-        if (!deleting) {
-          ci++;
-          typer.textContent = p.slice(0, ci);
-          if (ci === p.length) { deleting = true; return setTimeout(tick, 1600); }
-          return setTimeout(tick, 55);
-        }
-        ci--;
-        typer.textContent = p.slice(0, ci);
-        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; return setTimeout(tick, 350); }
-        setTimeout(tick, 28);
-      }, 3300);
-    }
-  }
-
   // ---------- Navigation : apparition + thème ----------
   var nav = $('#nav');
   var themed = $$('[data-nav]');
@@ -227,7 +199,7 @@
     var y = window.scrollY || window.pageYOffset;
     var limit = hero ? hero.offsetHeight * 0.6 : 200;
     nav.classList.toggle('show', !hero || y > limit);
-    // Le texte tapé et « Défiler » n'appartiennent qu'à l'accueil : ils s'effacent dès qu'on le quitte
+    // Le trait lumineux n'appartient qu'à l'accueil : il s'efface dès qu'on le quitte
     if (hero) hero.classList.toggle('is-away', y > hero.offsetHeight * 0.3);
     var theme = 'dark';
     for (var i = 0; i < themed.length; i++) {
